@@ -7,9 +7,11 @@ A comprehensive MySQL database schema and sample data for learning SQL queries o
 This project contains a complete social media database with the following tables:
 
 ### 👥 Users
+
 - **`users`** - User profiles with usernames and creation timestamps
 
 ### 📷 Content
+
 - **`photos`** - Photo uploads with URLs and ownership tracking
 - **`comments`** - User comments on photos
 - **`likes`** - Photo likes with user tracking
@@ -17,17 +19,20 @@ This project contains a complete social media database with the following tables
 - **`photo_tags`** - Many-to-many relationship between photos and tags
 
 ### 🔗 Social Features
+
 - **`follows`** - User following relationships with self-follow prevention
 
 ## 🚀 Getting Started
 
 ### Prerequisites
+
 - MySQL 8.0 or higher
 - MySQL client or workbench
 
 ### Setup Instructions
 
 1. **Create and populate the database:**
+
    ```sql
    source db-setup.sql;
    source load-data.sql;
@@ -42,6 +47,7 @@ This project contains a complete social media database with the following tables
 ## 📊 Sample Data
 
 The database includes:
+
 - **100 users** with realistic usernames and timestamps
 - **257 photos** distributed across users
 - **Thousands of likes** and **follows** relationships
@@ -52,12 +58,14 @@ The database includes:
 The `queries.sql` file contains real-world SQL queries that solve common business questions:
 
 ### 🏆 Top Users & Analytics
+
 ```sql
 -- Find the 5 oldest users (loyalty program)
 SELECT * FROM users ORDER BY created_at LIMIT 5;
 ```
 
 ### 📈 Growth Analysis
+
 ```sql
 -- Most popular signup day
 SELECT DAYNAME(created_at) AS day_of_week,
@@ -68,6 +76,7 @@ ORDER BY num_of_registers DESC;
 ```
 
 ### 🎯 User Engagement
+
 ```sql
 -- Find inactive users (never posted)
 SELECT username AS inactive_users
@@ -77,6 +86,7 @@ WHERE photos.id IS NULL;
 ```
 
 ### 🏅 Contest Winners
+
 ```sql
 -- Most liked photo for contests
 SELECT username, photo_id, photos.image_url, COUNT(*) AS total_likes
@@ -89,6 +99,7 @@ LIMIT 1;
 ```
 
 ### 🤖 Bot Detection
+
 ```sql
 -- Find potential bots (users who liked every photo)
 SELECT user_id, COUNT(*) AS user_likes
@@ -109,12 +120,12 @@ This project helps you practice:
 
 ## 🛠️ Files Overview
 
-| File | Description |
-|------|-------------|
-| `db-setup.sql` | 🏗️ Database schema and table creation |
+| File            | Description                                            |
+| --------------- | ------------------------------------------------------ |
+| `db-setup.sql`  | 🏗️ Database schema and table creation                  |
 | `load-data.sql` | 📊 Sample data insertion (100 users, 257 photos, etc.) |
-| `queries.sql` | 🔍 Real-world SQL queries with business use cases |
-| `README.md` | 📖 This documentation file |
+| `queries.sql`   | 🔍 Real-world SQL queries with business use cases      |
+| `README.md`     | 📖 This documentation file                             |
 
 ## 💡 Query Categories
 
@@ -131,6 +142,7 @@ The included queries cover:
 ## 🎯 Practice Suggestions
 
 Try creating your own queries for:
+
 - Finding users with the most followers
 - Identifying the most active commenters
 - Calculating engagement rates per user
@@ -146,4 +158,4 @@ Try creating your own queries for:
 
 ---
 
-*Happy querying! 🚀*
+_Happy querying! 🚀_
